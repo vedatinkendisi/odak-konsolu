@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ODAK KONSOLU - Geliştirici Görev ve Telemetri</title>
+  <link rel="stylesheet" href="stiller/temel.css">
+  <link rel="stylesheet" href="stiller/yerlesim.css">
+  <link rel="stylesheet" href="stiller/bilesenler.css">
+  <script src="betikler/depolama.js" defer></script>
+  <script src="betikler/ses.js" defer></script>
+  <script src="betikler/telemetri.js" defer></script>
+  <script src="betikler/gorevler.js" defer></script>
+  <script src="betikler/sayac.js" defer></script>
+  <script src="betikler/uygulama.js" defer></script>
+</head>
+<body>
+  <div class="uygulama-kabuk">
+    <!-- Üst bilgi ve araç çubuğu -->
+    <header id="ust-cubuk" class="ust-cubuk">
+      <div class="ust-sol">
+        <div class="marka-blok">
+          <svg class="simge simge-marka" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+            <polyline points="8 10 11 13 8 16"></polyline>
+            <line x1="13" y1="16" x2="17" y2="16"></line>
+          </svg>
+          <h1 class="uygulama-baslik">ODAK KONSOLU</h1>
+        </div>
+        <span class="dikey-ayrac" aria-hidden="true"></span>
+        <p id="gunluk-ozet-metin" class="gunluk-ozet-metin">Bugün: 0 seans / 0 dk</p>
+      </div>
+
+      <div class="ust-sag">
+        <div id="durum-bildirim" class="durum-bildirim gizli" role="status" aria-live="polite"></div>
+
+        <button type="button" id="yedek-indir-dugme" class="dugme dugme-ikincil" title="Verileri JSON olarak indir">
+          <svg class="simge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>JSON Yedekle</span>
+        </button>
+
+        <button type="button" id="yedek-yukle-dugme" class="dugme dugme-ikincil" title="JSON yedeğinden geri yükle">
+          <svg class="simge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="17 8 12 3 7 8"></polyline>
+            <line x1="12" y1="3" x2="12" y2="15"></line>
+          </svg>
+          <span>JSON Yükle</span>
+        </button>
+        <input type="file" id="yedek-dosya-girdi" class="ekran-okuyucu-gizli" accept=".json,application/json">
+
+        <button type="button" id="ses-dugme" class="dugme dugme-ikincil" aria-pressed="true" title="Sesli uyarıları aç veya kapat">
+          <svg id="ses-ikon-acik" class="simge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg id="ses-ikon-kapali" class="simge gizli" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+          <span id="ses-etiket">Ses Açık</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Ana çalışma alanı: Sol görev panosu, sağ sayaç ve telemetri -->
+    <main class="ana-izgara">
+      <!-- Sol Bölüm: Görev Panosu -->
+      <section class="panel pano-bolumu" aria-labelledby="pano-baslik">
+        <div class="panel-baslik-satiri">
+          <div class="panel-baslik-sol">
+            <h2 id="pano-baslik" class="panel-baslik">GÖREV PANOSU</h2>
+            <span class="panel-alt-bilgi">Aktif odak görevini seçip sayaca bağlayabilirsiniz</span>
+          </div>
+        </div>
+
+        <!-- Yeni görev ekleme formu -->
+        <form id="gorev-formu" class="gorev-formu" autocomplete="off" novalidate>
+          <input
+            type="text"
+            id="gorev-baslik-girdi"
+            class="girdi girdi-baslik"
+            placeholder="Yeni görev başlığı yazın..."
+            maxlength="120"
+            required
+            aria-label="Görev başlığı"
+          >
+          <input
+            type="text"
+            id="gorev-etiket-girdi"
+            class="girdi girdi-etiket"
+            placeholder="Etiket (örn. api, hata)"
+            maxlength="24"
+            aria-label="Kısa etiket"
+          >
+          <select id="gorev-oncelik-secim" class="secim-kutusu" aria-label="Görev önceliği">
+            <option value="orta" selected>Orta</option>
+            <option value="yuksek">Yüksek</option>
+            <option value="dusuk">Düşük</option>
+          </select>
+          <button type="submit" class="dugme dugme-ana">
+            <svg class="simge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            <span>Ekle</span>
+          </button>
+        </form>
+
+        <!-- Üç sütunlu Kanban alanı -->
+        <div class="sutun-izgara">
+          <div class="gorev-sutunu" data-sutun="yapilacak">
+            <div class="sutun-baslik">
+              <span class="sutun-adi">Yapılacak</span>
+              <span id="sayac-yapilacak" class="sayi-rozeti">0</span>
+            </div>
+            <div id="liste-yapilacak" class="gorev-listesi"></div>
+          </div>
+
+          <div class="gorev-sutunu" data-sutun="devam">
+            <div class="sutun-baslik">
+              <span class="sutun-adi">Devam Ediyor</span>
+              <span id="sayac-devam" class="sayi-rozeti">0</span>
+            </div>
+            <div id="liste-devam" class="gorev-listesi"></div>
+          </div>
+
+          <div class="gorev-sutunu" data-sutun="tamamlandi">
+            <div class="sutun-baslik">
+              <span class="sutun-adi">Tamamlandı</span>
+              <span id="sayac-tamamlandi" class="sayi-rozeti">0</span>
+            </div>
+            <div id="liste-tamamlandi" class="gorev-listesi"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sağ Bölüm: Derin Çalışma Sayacı ve Günlük Telemetri -->
+      <aside class="sag-sutun">
+        <!-- Derin Çalışma Sayacı -->
+        <section class="panel sayac-bolumu" aria-labelledby="sayac-baslik">
+          <div class="panel-baslik-satiri">
+            <h2 id="sayac-baslik" class="panel-baslik">DERİN ÇALIŞMA SAYACI</h2>
+            <button type="button" id="ayar-ac-dugme" class="dugme dugme-kucuk dugme-ikincil" aria-expanded="false" aria-controls="sayac-ayar-paneli">
+              <svg class="simge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.09a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+              </svg>
+              <span>Süreler</span>
+            </button>
+          </div>
+
+          <!-- Mod seçici -->
+          <div id="mod-secici" class="mod-secici" role="tablist" aria-label="Sayaç modları">
+            <button type="button" class="mod-dugme aktif" data-mod="odak" role="tab" aria-selected="true">Odak</button>
+            <button type="button" class="mod-dugme" data-mod="kisaMola" role="tab" aria-selected="false">Kısa Mola</button>
+            <button type="button" class="mod-dugme" data-mod="uzunMola" role="tab" aria-selected="false">Uzun Mola</button>
+          </div>
+
+          <!-- Süre özelleştirme paneli -->
+          <form id="sayac-ayar-paneli" class="sayac-ayar-paneli gizli" novalidate>
+            <div class="ayar-alan-grubu">
+              <label class="ayar-etiket" for="ayar-odak-girdi">Odak (dk)</label>
+              <input type="number" id="ayar-odak-girdi" class="girdi girdi-sayi" min="1" max="120" value="25" required>
+            </div>
+            <div class="ayar-alan-grubu">
+              <label class="ayar-etiket" for="ayar-kisa-girdi">Kısa (dk)</label>
+              <input type="number" id="ayar-kisa-girdi" class="girdi girdi-sayi" min="1" max="60" value="5" required>
+            </div>
+            <div class="ayar-alan-grubu">
+              <label class="ayar-etiket" for="ayar-uzun-girdi">Uzun (dk)</label>
+              <input type="number" id="ayar-uzun-girdi" class="girdi girdi-sayi" min="1" max="90" value="15" required>
+            </div>
+            <button type="submit" id="ayar-kaydet-dugme" class="dugme dugme-ana dugme-kucuk">Kaydet</button>
+          </form>
+
+          <!-- Aktif görev göstergesi -->
+          <div class="aktif-gorev-kutu">
+            <span class="aktif-gorev-etiket">AKTİF GÖREV</span>
+            <span id="aktif-gorev-adi" class="aktif-gorev-adi">Seçili görev yok</span>
+          </div>
+
+          <!-- Sayaç ekranı -->
+          <div class="sayac-ekrani">
+            <div id="sayac-zaman" class="sayac-zaman" aria-live="off">25:00</div>
+            <div id="sayac-durum-etiket" class="sayac-durum-etiket">HAZIR</div>
+          </div>
+
+          <!-- Sade ilerleme çizgisi -->
+          <div class="ilerleme-cubugu" aria-hidden="true">
+            <div id="ilerleme-dolgu" class="ilerleme-dolgu"></div>
+          </div>
+
+          <!-- Sayaç kontrolleri -->
+          <div class="sayac-kontrolleri">
+            <button type="button" id="sayac-baslat-dugme" class="dugme dugme-ana">
+              <svg class="simge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="6 4 20 12 6 20 6 4"></polygon>
+              </svg>
+              <span>Başlat</span>
+            </button>
+            <button type="button" id="sayac-duraklat-dugme" class="dugme dugme-ikincil" disabled>
+              <svg class="simge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="6" y="4" width="4" height="16"></rect>
+                <rect x="14" y="4" width="4" height="16"></rect>
+              </svg>
+              <span>Duraklat</span>
+            </button>
+            <button type="button" id="sayac-sifirla-dugme" class="dugme dugme-ikincil" title="Sayacı sıfırla (R)">
+              <svg class="simge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="1 4 1 10 7 10"></polyline>
+                <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+              </svg>
+              <span>Sıfırla</span>
+            </button>
+            <button type="button" id="sayac-atla-dugme" class="dugme dugme-ikincil" title="Mevcut seansı atla">
+              <svg class="simge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="5 4 15 12 5 20 5 4"></polygon>
+                <line x1="19" y1="5" x2="19" y2="19"></line>
+              </svg>
+              <span>Atla</span>
+            </button>
+          </div>
+
+          <!-- Klavye kısayol ipucu -->
+          <div class="kisayol-ipucu" aria-label="Klavye kısayolları">
+            <span class="kisayol-oge"><kbd class="tus-etiket">Space</kbd> Başlat / Duraklat</span>
+            <span class="kisayol-oge"><kbd class="tus-etiket">R</kbd> Sıfırla</span>
+          </div>
+        </section>
+
+        <!-- Günlük Telemetri ve 7 Günlük Grafik -->
+        <section class="panel telemetri-bolumu" aria-labelledby="telemetri-baslik">
+          <div class="panel-baslik-satiri">
+            <h2 id="telemetri-baslik" class="panel-baslik">GÜNLÜK TELEMETRİ</h2>
+            <span class="panel-alt-bilgi">Son 7 gün (dakika)</span>
+          </div>
+
+          <div class="istatistik-izgara">
+            <div class="istatistik-karti">
+              <span class="istatistik-etiket">BUGÜN SEANS</span>
+              <span id="telemetri-seans-deger" class="istatistik-deger">0</span>
+            </div>
+            <div class="istatistik-karti">
+              <span class="istatistik-etiket">TOPLAM ODAK</span>
+              <span id="telemetri-dakika-deger" class="istatistik-deger">0 dk</span>
+            </div>
+            <div class="istatistik-karti">
+              <span class="istatistik-etiket">ORT. SEANS</span>
+              <span id="telemetri-ortalama-deger" class="istatistik-deger">0 dk</span>
+            </div>
+          </div>
+
+          <div class="grafik-alani">
+            <div id="grafik-kapsayici" class="grafik-kapsayici"></div>
+            <div id="grafik-ipucu" class="grafik-ipucu gizli" role="tooltip"></div>
+          </div>
+        </section>
+      </aside>
+    </main>
+  </div>
+</body>
+</html>

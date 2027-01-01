@@ -1,0 +1,16 @@
+# Isletim sistemi dosyalari
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor ve IDE ayarlari
+.vscode/
+.idea/
+*.swp
+
+# Ortam, gunluk ve gecici dosyalar
+.env
+.env.*
+*.log
+*.tmp
+node_modules/

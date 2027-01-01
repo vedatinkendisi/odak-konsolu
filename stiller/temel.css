@@ -1,0 +1,135 @@
+/* Temel değişkenler, renk paleti ve tipografi ayarları */
+
+:root {
+  /* Karbon-koyu yüzey renkleri */
+  --arkaplan-ana: #0F1114;
+  --arkaplan-panel: #16191D;
+  --arkaplan-kart: #1E2228;
+  --arkaplan-uzerinde: #242930;
+
+  /* İnce kenarlıklar */
+  --kenarlik-renk: #2A3038;
+  --kenarlik-acik: #363E49;
+
+  /* Yüksek kontrastlı sade metinler */
+  --metin-ana: #E5E7EB;
+  --metin-ikincil: #9CA3AF;
+  --metin-soluk: #6B7280;
+
+  /* Ölçülü tek ana vurgu rengi (kehribar) */
+  --vurgu-ana: #D97706;
+  --vurgu-koyu: #B45309;
+  --vurgu-yuzey: rgba(217, 119, 6, 0.14);
+
+  /* Durum renkleri (ölçülü ve mat) */
+  --tehlike-renk: #DC2626;
+  --tehlike-yuzey: rgba(220, 38, 38, 0.14);
+  --basari-renk: #16A34A;
+  --basari-yuzey: rgba(22, 163, 74, 0.14);
+
+  /* Sistem yazı tipleri (harici CDN yok) */
+  --yazi-duz: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --yazi-esit: ui-monospace, "Cascadia Code", "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+
+  /* Köşe yuvarlama ve boşluklar */
+  --kose-kucuk: 4px;
+  --kose-orta: 6px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background-color: var(--arkaplan-ana);
+  color: var(--metin-ana);
+  font-family: var(--yazi-duz);
+  font-size: 14px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+/* Odak halkası erişilebilirlik için sade tutulur */
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 1px solid var(--vurgu-ana);
+  outline-offset: 1px;
+}
+
+/* Yardımcı sınıflar */
+.gizli {
+  display: none !important;
+}
+
+.ekran-okuyucu-gizli {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.simge {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+.simge-marka {
+  width: 18px;
+  height: 18px;
+  color: var(--vurgu-ana);
+}
+
+/* İnce koyu kaydırma çubuğu */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--arkaplan-panel);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--kenarlik-renk);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--kenarlik-acik);
+}

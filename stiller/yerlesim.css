@@ -1,0 +1,231 @@
+/* Ana sayfa yerleşimi ve masaüstü tek ekran ızgara yapısı */
+
+.uygulama-kabuk {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  min-height: 680px;
+  overflow: hidden;
+  background-color: var(--arkaplan-ana);
+}
+
+/* Üst çubuk */
+.ust-cubuk {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 18px;
+  background-color: var(--arkaplan-panel);
+  border-bottom: 1px solid var(--kenarlik-renk);
+  flex-shrink: 0;
+}
+
+.ust-sol {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.marka-blok {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.uygulama-baslik {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--metin-ana);
+  white-space: nowrap;
+}
+
+.dikey-ayrac {
+  width: 1px;
+  height: 16px;
+  background-color: var(--kenarlik-renk);
+}
+
+.gunluk-ozet-metin {
+  font-family: var(--yazi-esit);
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  color: var(--metin-ikincil);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ust-sag {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+/* Ana iki sütunlu yerleşim */
+.ana-izgara {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(350px, 1fr);
+  gap: 12px;
+  padding: 12px 18px 16px;
+  overflow: hidden;
+}
+
+/* Ortak panel yapısı */
+.panel {
+  background-color: var(--arkaplan-panel);
+  border: 1px solid var(--kenarlik-renk);
+  border-radius: var(--kose-orta);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.panel-baslik-satiri {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid var(--kenarlik-renk);
+  flex-shrink: 0;
+}
+
+.panel-baslik-sol {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-width: 0;
+}
+
+.panel-baslik {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--metin-ana);
+  white-space: nowrap;
+}
+
+.panel-alt-bilgi {
+  font-size: 11px;
+  color: var(--metin-soluk);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Sol görev panosu 3 sütun ızgarası */
+.pano-bolumu {
+  overflow: hidden;
+}
+
+.sutun-izgara {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.gorev-sutunu {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background-color: var(--arkaplan-ana);
+  border: 1px solid var(--kenarlik-renk);
+  border-radius: var(--kose-kucuk);
+  padding: 8px;
+}
+
+.sutun-baslik {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 4px 8px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--kenarlik-renk);
+  flex-shrink: 0;
+}
+
+.sutun-adi {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--metin-ikincil);
+}
+
+.gorev-listesi {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-right: 2px;
+}
+
+/* Sağ sütun: Üstte sayaç, altta telemetri */
+.sag-sutun {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.sayac-bolumu {
+  flex: 0 0 auto;
+}
+
+.telemetri-bolumu {
+  flex: 1;
+  min-height: 0;
+}
+
+/* Küçük ekran uyumluluğu */
+@media (max-width: 1120px) {
+  .uygulama-kabuk {
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
+  }
+
+  .ana-izgara {
+    grid-template-columns: 1fr;
+    overflow: visible;
+  }
+
+  .sutun-izgara {
+    min-height: 360px;
+  }
+
+  .sag-sutun {
+    overflow: visible;
+  }
+
+  .telemetri-bolumu {
+    min-height: 270px;
+  }
+}
+
+@media (max-width: 760px) {
+  .ust-cubuk {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .ust-sag {
+    flex-wrap: wrap;
+  }
+
+  .sutun-izgara {
+    grid-template-columns: 1fr;
+  }
+}

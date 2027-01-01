@@ -1,0 +1,511 @@
+/* Düğmeler, formlar, görev kartları, sayaç ve telemetri bileşenleri */
+
+/* Düğme türleri */
+.dugme {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: var(--kose-kucuk);
+  border: 1px solid var(--kenarlik-renk);
+  background-color: var(--arkaplan-kart);
+  color: var(--metin-ana);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background-color 0.12s ease, border-color 0.12s ease;
+}
+
+.dugme:hover:not(:disabled) {
+  background-color: var(--arkaplan-uzerinde);
+  border-color: var(--kenarlik-acik);
+}
+
+.dugme-ana {
+  background-color: var(--vurgu-ana);
+  border-color: var(--vurgu-ana);
+  color: #0F1114;
+  font-weight: 600;
+}
+
+.dugme-ana:hover:not(:disabled) {
+  background-color: var(--vurgu-koyu);
+  border-color: var(--vurgu-koyu);
+  color: #FFFFFF;
+}
+
+.dugme-ikincil {
+  background-color: var(--arkaplan-kart);
+  border-color: var(--kenarlik-renk);
+  color: var(--metin-ana);
+}
+
+.dugme-kucuk {
+  padding: 4px 8px;
+  font-size: 11px;
+}
+
+.dugme-simge {
+  padding: 4px 6px;
+  min-width: 26px;
+  height: 24px;
+}
+
+.dugme-tehlike:hover:not(:disabled) {
+  border-color: var(--tehlike-renk);
+  background-color: var(--tehlike-yuzey);
+  color: #FCA5A5;
+}
+
+/* Durum bildirim etiketi (JSON yükleme/yedekleme mesajları) */
+.durum-bildirim {
+  font-size: 12px;
+  padding: 5px 10px;
+  border-radius: var(--kose-kucuk);
+  border: 1px solid var(--kenarlik-renk);
+  background-color: var(--arkaplan-kart);
+  color: var(--metin-ana);
+}
+
+.durum-bildirim.basari {
+  border-color: var(--basari-renk);
+  background-color: var(--basari-yuzey);
+  color: #BBF7D0;
+}
+
+.durum-bildirim.hata {
+  border-color: var(--tehlike-renk);
+  background-color: var(--tehlike-yuzey);
+  color: #FECACA;
+}
+
+/* Form elemanları */
+.gorev-formu {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 150px 96px auto;
+  gap: 8px;
+  margin-bottom: 12px;
+  flex-shrink: 0;
+}
+
+.girdi,
+.secim-kutusu {
+  background-color: var(--arkaplan-ana);
+  border: 1px solid var(--kenarlik-renk);
+  border-radius: var(--kose-kucuk);
+  padding: 6px 10px;
+  font-size: 13px;
+  color: var(--metin-ana);
+  min-width: 0;
+}
+
+.girdi::placeholder {
+  color: var(--metin-soluk);
+}
+
+.girdi:focus,
+.secim-kutusu:focus {
+  border-color: var(--vurgu-ana);
+}
+
+.girdi-sayi {
+  font-family: var(--yazi-esit);
+  font-variant-numeric: tabular-nums;
+  padding: 4px 6px;
+  font-size: 12px;
+  width: 100%;
+}
+
+/* Sütun sayı rozeti */
+.sayi-rozeti {
+  font-family: var(--yazi-esit);
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+  color: var(--metin-ikincil);
+  background-color: var(--arkaplan-kart);
+  border: 1px solid var(--kenarlik-renk);
+  border-radius: var(--kose-kucuk);
+  padding: 1px 6px;
+}
+
+/* Görev kartları */
+.gorev-karti {
+  background-color: var(--arkaplan-kart);
+  border: 1px solid var(--kenarlik-renk);
+  border-radius: var(--kose-kucuk);
+  padding: 9px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.gorev-karti.aktif-odak {
+  border-color: var(--vurgu-ana);
+  background-color: #201C16;
+}
+
+.gorev-ust-satir {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.gorev-baslik {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--metin-ana);
+  word-break: break-word;
+}
+
+.gorev-karti.tamamlandi-kart .gorev-baslik {
+  color: var(--metin-ikincil);
+  text-decoration: line-through;
+}
+
+.gorev-meta-satir {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.gorev-rozet {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 1px 6px;
+  border-radius: 3px;
+  border: 1px solid var(--kenarlik-renk);
+  color: var(--metin-ikincil);
+  background-color: var(--arkaplan-panel);
+}
+
+.oncelik-yuksek {
+  border-color: var(--vurgu-ana);
+  color: var(--vurgu-ana);
+  background-color: var(--vurgu-yuzey);
+}
+
+.oncelik-orta {
+  color: var(--metin-ikincil);
+}
+
+.oncelik-dusuk {
+  color: var(--metin-soluk);
+}
+
+.seans-sayisi-rozet {
+  font-family: var(--yazi-esit);
+  font-variant-numeric: tabular-nums;
+  font-size: 10px;
+  color: var(--metin-ikincil);
+  margin-left: auto;
+}
+
+.gorev-islem-satir {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  padding-top: 6px;
+  border-top: 1px solid var(--kenarlik-renk);
+}
+
+.gorev-islem-grup {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.odak-sec-dugme {
+  font-size: 11px;
+  padding: 3px 7px;
+  height: 24px;
+}
+
+.odak-sec-dugme.secili {
+  background-color: var(--vurgu-yuzey);
+  border-color: var(--vurgu-ana);
+  color: var(--vurgu-ana);
+}
+
+.bos-sutun-mesaj {
+  font-size: 12px;
+  color: var(--metin-soluk);
+  text-align: center;
+  padding: 18px 8px;
+  border: 1px dashed var(--kenarlik-renk);
+  border-radius: var(--kose-kucuk);
+}
+
+/* Sayaç bileşenleri */
+.mod-secici {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.mod-dugme {
+  padding: 6px 8px;
+  font-size: 12px;
+  font-weight: 500;
+  background-color: var(--arkaplan-ana);
+  border: 1px solid var(--kenarlik-renk);
+  border-radius: var(--kose-kucuk);
+  color: var(--metin-ikincil);
+}
+
+.mod-dugme:hover {
+  color: var(--metin-ana);
+  border-color: var(--kenarlik-acik);
+}
+
+.mod-dugme.aktif {
+  background-color: var(--vurgu-yuzey);
+  border-color: var(--vurgu-ana);
+  color: var(--metin-ana);
+  font-weight: 600;
+}
+
+.sayac-ayar-paneli {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+  align-items: end;
+  gap: 8px;
+  padding: 8px 10px;
+  margin-bottom: 10px;
+  background-color: var(--arkaplan-ana);
+  border: 1px solid var(--kenarlik-renk);
+  border-radius: var(--kose-kucuk);
+}
+
+.ayar-alan-grubu {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.ayar-etiket {
+  font-size: 10px;
+  color: var(--metin-ikincil);
+}
+
+.aktif-gorev-kutu {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  margin-bottom: 10px;
+  background-color: var(--arkaplan-ana);
+  border: 1px solid var(--kenarlik-renk);
+  border-radius: var(--kose-kucuk);
+}
+
+.aktif-gorev-etiket {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--metin-soluk);
+  flex-shrink: 0;
+}
+
+.aktif-gorev-adi {
+  font-size: 12px;
+  color: var(--metin-ana);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sayac-ekrani {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 8px 10px;
+}
+
+.sayac-zaman {
+  font-family: var(--yazi-esit);
+  font-variant-numeric: tabular-nums;
+  font-size: 52px;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: 0.04em;
+  color: var(--metin-ana);
+}
+
+.sayac-durum-etiket {
+  margin-top: 4px;
+  font-family: var(--yazi-esit);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--metin-ikincil);
+}
+
+.sayac-durum-etiket.calisiyor {
+  color: var(--vurgu-ana);
+}
+
+.ilerleme-cubugu {
+  width: 100%;
+  height: 3px;
+  background-color: var(--arkaplan-ana);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.ilerleme-dolgu {
+  height: 100%;
+  width: 0%;
+  background-color: var(--vurgu-ana);
+  transition: width 0.25s linear;
+}
+
+.sayac-kontrolleri {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.kisayol-ipucu {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 9px;
+  padding-top: 8px;
+  border-top: 1px solid var(--kenarlik-renk);
+  font-size: 11px;
+  color: var(--metin-soluk);
+}
+
+.kisayol-oge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.tus-etiket {
+  font-family: var(--yazi-esit);
+  font-size: 10px;
+  color: var(--metin-ikincil);
+  background-color: var(--arkaplan-ana);
+  border: 1px solid var(--kenarlik-renk);
+  border-radius: 3px;
+  padding: 1px 5px;
+}
+
+/* Telemetri kartları ve 7 günlük bar grafiği */
+.istatistik-izgara {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 10px;
+  flex-shrink: 0;
+}
+
+.istatistik-karti {
+  background-color: var(--arkaplan-ana);
+  border: 1px solid var(--kenarlik-renk);
+  border-radius: var(--kose-kucuk);
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.istatistik-etiket {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--metin-soluk);
+}
+
+.istatistik-deger {
+  font-family: var(--yazi-esit);
+  font-variant-numeric: tabular-nums;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--metin-ana);
+}
+
+.grafik-alani {
+  position: relative;
+  flex: 1;
+  min-height: 90px;
+  background-color: var(--arkaplan-ana);
+  border: 1px solid var(--kenarlik-renk);
+  border-radius: var(--kose-kucuk);
+  padding: 8px 10px 6px;
+  display: flex;
+  flex-direction: column;
+}
+
+.grafik-kapsayici {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+}
+
+.grafik-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.grafik-izgara-cizgi {
+  stroke: var(--kenarlik-renk);
+  stroke-width: 1;
+  stroke-dasharray: 2 3;
+}
+
+.grafik-eksen-yazi {
+  fill: var(--metin-soluk);
+  font-family: var(--yazi-esit);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.grafik-cubuk {
+  fill: #374151;
+  transition: fill 0.12s ease;
+  cursor: pointer;
+}
+
+.grafik-cubuk.bugun {
+  fill: var(--vurgu-ana);
+}
+
+.grafik-cubuk:hover,
+.grafik-cubuk:focus {
+  fill: #F59E0B;
+  outline: none;
+}
+
+.grafik-ipucu {
+  position: absolute;
+  pointer-events: none;
+  z-index: 10;
+  background-color: var(--arkaplan-kart);
+  border: 1px solid var(--vurgu-ana);
+  border-radius: var(--kose-kucuk);
+  padding: 5px 8px;
+  font-family: var(--yazi-esit);
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+  color: var(--metin-ana);
+  white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+  .gorev-formu {
+    grid-template-columns: 1fr;
+  }
+}
