@@ -2,6 +2,8 @@
 
 Sıfır kurulumla doğrudan tarayıcıda çalışan; görev panosu, derin çalışma (Pomodoro) sayacı, Web Audio API tabanlı sentetik sesli uyarı ve günlük odak telemetrisi grafiğini tek ekranda birleştiren geliştirici çalışma aracı.
 
+**Canlı Demo:** https://vedatinkendisi.github.io/odak-konsolu/
+
 ## Özet
 
 Odak Konsolu, harici kütüphane, framework, derleme adımı veya CDN bağlantısı olmadan saf HTML5, CSS3 ve Vanilla JavaScript ile geliştirilmiş bir web uygulamasıdır. Tüm betikler `window.OdakKonsolu` ortak ad alanı altında çalışır; bu sayede proje yerel dosya sisteminden doğrudan `index.html` açılarak veya basit bir yerel sunucu üzerinden sorunsuz kullanılabilir.
